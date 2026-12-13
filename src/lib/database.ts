@@ -466,7 +466,9 @@ export async function getTeamLastGames(teamId: number, leagueId: number, limit: 
         LEFT JOIN marts.dim_teams dta ON fmr.away_team_id = dta.team_id AND fmr.league_id = dta.league_id 
         WHERE (fmr.home_team_id = $1 OR fmr.away_team_id = $1)
           AND fmr.league_id = $2
-          AND fmr.date_time::date <= (date_trunc('week', now() AT TIME ZONE 'Europe/Madrid')::date - 1)
+          AND fmr.date_time < now()
+          AND fmr.goals_home IS NOT NULL
+          AND fmr.goals_away IS NOT NULL
       ) t
       WHERE rn <= $3
       ORDER BY date_time DESC;
